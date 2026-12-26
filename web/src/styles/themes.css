@@ -1,0 +1,611 @@
+/* ==========================================================================
+   antd 组件全局基调（FlClash 风格）：大圆角卡片 / 胶囊控件 / 柔和语义色。
+   只消费 --davbox-* 与 antd 映射出的 --ant-* 令牌，不再定义新色值。
+   ========================================================================== */
+
+/* ---------- 页面标题 / 信息区块标题 ---------- */
+.page-title {
+  margin: 0;
+  font-family: var(--davbox-font-display);
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--davbox-text);
+}
+
+.page-subtitle {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--davbox-text-2);
+  overflow-wrap: anywhere;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--davbox-font-display);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--davbox-text);
+}
+
+/* ---------- 卡片：无硬边框、大圆角、轻投影 ---------- */
+.ant-card {
+  border: 0;
+  border-radius: var(--davbox-radius-card);
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow);
+  color: var(--davbox-text);
+  transition: box-shadow var(--davbox-dur) var(--davbox-ease);
+}
+
+.ant-card-bordered {
+  border: 0;
+}
+
+.ant-card > .ant-card-head {
+  border-bottom-color: var(--davbox-line);
+}
+
+.ant-card > .ant-card-head .ant-card-head-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ant-card > .ant-card-body {
+  padding: var(--davbox-card-padding);
+}
+
+.ant-card.davbox-auth-card > .ant-card-body {
+  padding: 24px;
+}
+
+.davbox-inline-form-card.ant-card {
+  margin-bottom: var(--davbox-gap-card);
+}
+
+.davbox-inline-form-card.ant-card > .ant-card-body {
+  padding: 16px 20px;
+}
+
+/* ---------- 分段选择器（胶囊） ---------- */
+.ant-segmented {
+  padding: 3px;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text-2);
+}
+
+.ant-segmented .ant-segmented-item {
+  border-radius: var(--davbox-radius-pill);
+  color: var(--davbox-text-2);
+  transition: color var(--davbox-dur-fast) var(--davbox-ease),
+    background-color var(--davbox-dur-fast) var(--davbox-ease);
+}
+
+.ant-segmented .ant-segmented-item:hover:not(.ant-segmented-item-selected) {
+  color: var(--davbox-text);
+  background: var(--davbox-surface-3);
+}
+
+.ant-segmented .ant-segmented-item-selected,
+.ant-segmented .ant-segmented-thumb {
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-accent);
+  color: var(--davbox-on-accent);
+  box-shadow: none;
+}
+
+.ant-segmented .ant-segmented-item-selected .ant-segmented-item-label {
+  color: var(--davbox-on-accent);
+}
+
+/* ---------- 输入框 / 选择器：软底、无硬边框、聚焦光晕 ---------- */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-input-group-addon,
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-color: transparent;
+  border-radius: var(--davbox-radius-control);
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+}
+
+.ant-input-affix-wrapper .ant-input,
+.ant-input-number .ant-input-number-input {
+  background: transparent;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-input-number:hover,
+.ant-picker:hover,
+.ant-select:not(.ant-select-disabled):not(.ant-select-customize-input):hover .ant-select-selector {
+  border-color: var(--davbox-line);
+  background: var(--davbox-surface-2);
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-picker-focused,
+.ant-select.ant-select-focused:not(.ant-select-disabled):not(.ant-select-customize-input) .ant-select-selector {
+  border-color: var(--davbox-accent);
+  box-shadow: 0 0 0 3px var(--davbox-accent-soft);
+}
+
+.ant-input::placeholder,
+.ant-select .ant-select-selection-placeholder {
+  color: var(--davbox-text-3);
+}
+
+.ant-select-dropdown .ant-select-item-option-selected {
+  background: var(--davbox-accent-soft);
+  color: var(--davbox-accent-strong);
+  font-weight: 600;
+}
+
+/* ---------- 按钮 ---------- */
+.ant-btn {
+  border-radius: var(--davbox-radius-control);
+  transition: background-color var(--davbox-dur-fast) var(--davbox-ease),
+    border-color var(--davbox-dur-fast) var(--davbox-ease),
+    color var(--davbox-dur-fast) var(--davbox-ease),
+    box-shadow var(--davbox-dur-fast) var(--davbox-ease);
+}
+
+.ant-btn-default {
+  border-color: var(--davbox-line);
+  background: var(--davbox-surface);
+  color: var(--davbox-text);
+}
+
+.ant-btn-default:not(:disabled):hover {
+  border-color: var(--davbox-line);
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+}
+
+.ant-btn-primary {
+  border-color: transparent;
+  background: var(--davbox-accent);
+  color: var(--davbox-on-accent);
+}
+
+.ant-btn-primary:not(:disabled):hover {
+  border-color: transparent;
+  background: var(--davbox-accent-hover);
+  color: var(--davbox-on-accent);
+}
+
+.ant-btn-primary:not(:disabled):active {
+  background: var(--davbox-accent-active);
+  color: var(--davbox-on-accent);
+}
+
+.ant-btn-round {
+  border-radius: var(--davbox-radius-pill);
+}
+
+.ant-btn-text {
+  color: var(--davbox-text-2);
+}
+
+.ant-btn-text:not(:disabled):hover {
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+}
+
+.ant-btn-text.ant-btn-dangerous {
+  color: var(--davbox-error);
+}
+
+.ant-btn-text.ant-btn-dangerous:not(:disabled):hover {
+  background: var(--davbox-error-soft);
+  color: var(--davbox-error);
+}
+
+.ant-btn-link {
+  color: var(--davbox-accent-strong);
+}
+
+.ant-btn-link:not(:disabled):hover {
+  color: var(--davbox-accent);
+}
+
+/* 顶栏与弹窗底部的操作按钮做成胶囊。 */
+.ant-modal-footer .ant-btn {
+  border-radius: var(--davbox-radius-pill);
+}
+
+/* ---------- 工具栏 / 面包屑 / 拖拽区 ---------- */
+.davbox-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--davbox-gap-card);
+}
+
+.davbox-toolbar .ant-btn {
+  border-radius: var(--davbox-radius-pill);
+}
+
+.davbox-breadcrumb.ant-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface);
+  margin-bottom: var(--davbox-gap-card);
+  box-shadow: var(--davbox-shadow);
+  color: var(--davbox-text-2);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.davbox-breadcrumb.ant-breadcrumb a,
+.davbox-breadcrumb.ant-breadcrumb .ant-breadcrumb-link {
+  color: var(--davbox-text-2);
+}
+
+.davbox-breadcrumb.ant-breadcrumb a:hover {
+  color: var(--davbox-accent-strong);
+}
+
+.davbox-breadcrumb.ant-breadcrumb .ant-breadcrumb-separator {
+  color: var(--davbox-text-3);
+}
+
+.davbox-drop {
+  border-radius: var(--davbox-radius-tile);
+  transition: outline-color var(--davbox-dur) var(--davbox-ease),
+    box-shadow var(--davbox-dur) var(--davbox-ease);
+}
+
+/* ---------- 表格：外框卡片、无竖线、舒展行高、淡底 hover ---------- */
+.davbox-table-card {
+  overflow: hidden;
+  border-radius: var(--davbox-radius-tile);
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow);
+}
+
+.ant-table-wrapper .ant-table {
+  background: transparent;
+  color: var(--davbox-text);
+}
+
+.ant-table-wrapper .ant-table-container {
+  border-radius: var(--davbox-radius-tile);
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  border-bottom: 1px solid var(--davbox-line);
+  background: transparent;
+  color: var(--davbox-text-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  padding: 10px 14px;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--davbox-line);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td,
+.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+  background: var(--davbox-surface-2);
+}
+
+/* 固定列（sticky left/right）必须用不透明表面盖住横向滚动的单元格，避免文字叠在一起。 */
+.ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell-fix-left,
+.ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell-fix-right,
+.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-left,
+.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-right {
+  background: var(--davbox-surface);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-left,
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right,
+.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-left.ant-table-cell-row-hover,
+.ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-right.ant-table-cell-row-hover {
+  background: var(--davbox-surface-2);
+}
+
+.ant-table-wrapper .ant-table-placeholder .ant-table-cell {
+  border-bottom: 0;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:last-child > td {
+  border-bottom-color: transparent;
+}
+
+.ant-pagination .ant-pagination-item,
+.ant-pagination .ant-pagination-prev .ant-pagination-item-link,
+.ant-pagination .ant-pagination-next .ant-pagination-item-link {
+  border-color: transparent;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+}
+
+.ant-pagination .ant-pagination-item a {
+  color: var(--davbox-text-2);
+}
+
+.ant-pagination .ant-pagination-item-active {
+  background: var(--davbox-accent-soft);
+}
+
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--davbox-accent-strong);
+  font-weight: 600;
+}
+
+/* ---------- Tabs：胶囊标签 ---------- */
+.ant-tabs > .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-tab {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: var(--davbox-radius-pill);
+  color: var(--davbox-text-2);
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-tab:hover {
+  color: var(--davbox-text);
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-tab-active {
+  background: var(--davbox-accent-soft);
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--davbox-accent-strong);
+  font-weight: 600;
+}
+
+.ant-tabs > .ant-tabs-nav .ant-tabs-ink-bar {
+  display: none;
+}
+
+/* ---------- 浮层 / 弹窗：表面、圆角、大阴影、模糊遮罩 ---------- */
+.ant-modal-mask,
+.ant-drawer-mask {
+  background: var(--davbox-mask);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ant-modal .ant-modal-content {
+  border-radius: 20px;
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow-lg);
+}
+
+.ant-modal .ant-modal-header {
+  border-radius: 20px 20px 0 0;
+  background: var(--davbox-surface);
+}
+
+.ant-modal .ant-modal-title {
+  color: var(--davbox-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ant-drawer .ant-drawer-content {
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow-lg);
+}
+
+.ant-drawer .ant-drawer-header {
+  border-bottom-color: var(--davbox-line);
+}
+
+.ant-dropdown .ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-popover .ant-popover-inner {
+  border-radius: var(--davbox-radius-tile);
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow-lg);
+}
+
+.ant-dropdown .ant-dropdown-menu {
+  padding: 6px;
+}
+
+.ant-dropdown .ant-dropdown-menu-item {
+  border-radius: 10px;
+}
+
+.ant-dropdown .ant-dropdown-menu-item:hover {
+  background: var(--davbox-surface-2);
+}
+
+.ant-tooltip .ant-tooltip-inner {
+  border-radius: var(--davbox-radius-control);
+  background: var(--davbox-surface);
+  color: var(--davbox-text);
+  box-shadow: var(--davbox-shadow-lg);
+}
+
+.ant-tooltip .ant-tooltip-arrow::before {
+  background: var(--davbox-surface);
+}
+
+/* ---------- 标签 / 提示：淡底深字语义色 ---------- */
+.ant-tag {
+  border-color: transparent;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text-2);
+}
+
+.ant-tag-success,
+.ant-tag-green {
+  background: var(--davbox-success-soft);
+  color: var(--davbox-success);
+}
+
+.ant-tag-warning,
+.ant-tag-orange,
+.ant-tag-gold {
+  background: var(--davbox-warning-soft);
+  color: var(--davbox-warning);
+}
+
+.ant-tag-error,
+.ant-tag-red {
+  background: var(--davbox-error-soft);
+  color: var(--davbox-error);
+}
+
+.ant-tag-processing,
+.ant-tag-blue {
+  background: var(--davbox-accent-soft);
+  color: var(--davbox-accent-strong);
+}
+
+.ant-alert {
+  border-radius: var(--davbox-radius-tile);
+}
+
+.ant-alert-success {
+  border-color: transparent;
+  background: var(--davbox-success-soft);
+  color: var(--davbox-success);
+}
+
+.ant-alert-warning {
+  border-color: transparent;
+  background: var(--davbox-warning-soft);
+  color: var(--davbox-warning);
+}
+
+.ant-alert-error {
+  border-color: transparent;
+  background: var(--davbox-error-soft);
+  color: var(--davbox-error);
+}
+
+.ant-alert-info {
+  border-color: transparent;
+  background: var(--davbox-accent-soft);
+  color: var(--davbox-accent-strong);
+}
+
+/* ---------- 抽屉式设置面板 / 连接信息弹窗 ---------- */
+.davbox-settings-modal .davbox-field-label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.davbox-settings-modal .davbox-field-label .ant-typography {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--davbox-text);
+}
+
+.davbox-settings-modal .ant-typography-secondary {
+  font-size: 13px;
+  color: var(--davbox-text-2);
+}
+
+.davbox-settings-modal .ant-input {
+  border-radius: var(--davbox-radius-control);
+  background: var(--davbox-surface-2);
+}
+
+.davbox-conn-modal .ant-descriptions-bordered .ant-descriptions-view {
+  overflow: hidden;
+  border: 1px solid var(--davbox-line);
+  border-radius: var(--davbox-radius-tile);
+}
+
+.davbox-conn-modal .ant-descriptions-bordered .ant-descriptions-row > th,
+.davbox-conn-modal .ant-descriptions-bordered .ant-descriptions-row > td {
+  border-color: var(--davbox-line);
+}
+
+.davbox-conn-modal .ant-descriptions-bordered .ant-descriptions-item-label {
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text-2);
+  font-size: 12px;
+}
+
+.davbox-conn-modal .ant-typography code,
+.ant-typography code {
+  border-radius: 8px;
+  padding: 2px 6px;
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+  font-family: var(--davbox-font-mono);
+}
+
+.davbox-conn-modal .ant-modal-body .ant-typography-secondary {
+  font-size: 13px;
+  color: var(--davbox-text-2);
+}
+
+/* ---------- 开关 / 滑块 / 进度：胶囊化 ---------- */
+.ant-switch {
+  background: var(--davbox-surface-3);
+}
+
+.ant-switch.ant-switch-checked {
+  background: var(--davbox-accent);
+}
+
+.ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled) {
+  background: var(--davbox-accent-hover);
+}
+
+.ant-slider .ant-slider-rail {
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+}
+
+.ant-slider .ant-slider-track {
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-accent);
+}
+
+.ant-slider .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px var(--davbox-accent);
+}
+
+.ant-progress .ant-progress-inner {
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface-2);
+}
+
+.ant-progress .ant-progress-bg {
+  border-radius: var(--davbox-radius-pill);
+}

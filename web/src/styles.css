@@ -1,32 +1,9 @@
-/* 外观交给 antd 默认设计语言；这里只保留布局 glue。 */
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  color-scheme: light;
-}
-
-html[data-theme='dark'] {
-  color-scheme: dark;
-}
-
-#root,
-body {
-  min-height: 100vh;
-}
-
-body:not([class*='ant-']) {
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
+/* 样式唯一入口：按层叠顺序引入设计令牌、基础层、外壳与 antd 组件基调；
+   下方保留窄屏 / 触摸断点收口（responsive.test.ts 依赖这里的媒体查询结构）。 */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/themes.css';
 
 /* 停用账号整行弱化 */
 .davbox-row-disabled > td {
@@ -42,7 +19,7 @@ body:not([class*='ant-']) {
 /*
  * 窄屏 / 触摸设备（宽度 <992px 或 pointer: coarse）：
  * 把主要操作与表单控件抬到可点尺寸，保证行内相邻操作间距，并放宽 antd 的行内 code 字号。
- * 断点不命中「≥992px 且指针精确」的桌面环境，因此桌面观感逐像素不变。
+ * 断点不命中「≥992px 且指针精确」的桌面环境。
  */
 @media (max-width: 991px), (pointer: coarse) {
   /* 主要操作（带文字的按钮）：高度 ≥44px */
@@ -157,5 +134,35 @@ body:not([class*='ant-']) {
     text-overflow: ellipsis;
     white-space: nowrap;
     vertical-align: bottom;
+  }
+
+  /* 窄屏不使用粘性固定列：改由表格内部横向滚动，避免固定列遮挡内容。 */
+  .ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell-fix-left,
+  .ant-table-wrapper .ant-table-thead > tr > th.ant-table-cell-fix-right,
+  .ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-left,
+  .ant-table-wrapper .ant-table-tbody > tr > td.ant-table-cell-fix-right {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  .ant-table-wrapper .ant-table-cell-fix-left-last::after,
+  .ant-table-wrapper .ant-table-cell-fix-right-first::after {
+    display: none;
+  }
+
+  /* 弹窗、抽屉与表格容器在窄屏内收口，不产生页面级横向溢出。 */
+  .ant-modal {
+    max-width: calc(100vw - 24px);
+  }
+
+  .davbox-table-card,
+  .davbox-drop {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .davbox-who {
+    max-width: 88px;
   }
 }

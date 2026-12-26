@@ -1,0 +1,107 @@
+/* ==========================================================================
+   原生基础：配色随 data-theme 切换；滚动条 / 选区 / 焦点圈走设计令牌。
+   不变量：本文件不定义颜色字面值；antd 组件样式由 themes.css 负责。
+   ========================================================================== */
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--davbox-line) transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* clip 不会创建滚动容器，避免破坏粘性顶栏；页面横向溢出在此收口。 */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--davbox-bg);
+  color: var(--davbox-text);
+  font-family: var(--davbox-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--davbox-accent);
+  color: var(--davbox-on-accent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--davbox-line);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: var(--davbox-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--davbox-text-3);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--davbox-accent);
+}
+
+/* 原生按钮复位：排除 antd 组件，避免元素级规则覆盖 antd 组件样式。 */
+button:not([class*='ant-']) {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* 键盘焦点圈只补原生元素，antd 组件保留自带焦点样式。 */
+:focus-visible:not([class*='ant-']) {
+  outline: 1px solid var(--ant-color-primary, var(--davbox-accent));
+  outline-offset: 3px;
+}
+
+/* 偏好减少动效：关闭过渡与动画，避免前庭不适。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,257 @@
+/* ==========================================================================
+   外壳（FlClash 风格）：柔和光斑背景 / 透明顶栏 / 品牌标签 / 用户胶囊 / 窄屏抽屉。
+   只消费 --davbox-* 令牌；桌面与窄屏共用一套顶栏，窄屏不隐藏主题切换与操作入口。
+   ========================================================================== */
+
+/* ---------- 页面底色与三色柔和光斑：静态层，不做动画避免重绘卡顿 ---------- */
+.app-shell.ant-layout {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-width: 0;
+  background: transparent;
+  color: var(--davbox-text);
+}
+
+.app-shell.ant-layout::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 420px at 8% 6%, var(--davbox-blob-mint), transparent 70%),
+    radial-gradient(560px 460px at 94% 4%, var(--davbox-blob-lav), transparent 72%),
+    radial-gradient(520px 420px at 10% 96%, var(--davbox-blob-peach), transparent 70%);
+}
+
+/* ---------- 顶栏：透明融合 + 轻模糊，滚动时内容仍可读 ---------- */
+.davbox-topbar.ant-layout-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  line-height: normal;
+  padding: 0 30px;
+  flex-shrink: 0;
+  border-bottom: 0;
+  background: transparent;
+  background: color-mix(in srgb, var(--davbox-bg) 80%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  color: var(--davbox-text);
+}
+
+.brand-mark-accent {
+  color: var(--davbox-accent);
+}
+
+.brand-title {
+  color: var(--davbox-text);
+  font-family: var(--davbox-font-display);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-accent-soft);
+  color: var(--davbox-accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.topbar-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-actions .ant-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-color: transparent;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface);
+  color: var(--davbox-text);
+  box-shadow: var(--davbox-shadow);
+}
+
+.topbar-actions .ant-btn:not(:disabled):hover {
+  border-color: transparent;
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+}
+
+.nav-toggle.ant-btn {
+  width: 40px;
+  height: 40px;
+  border-color: transparent;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface);
+  color: var(--davbox-text);
+  box-shadow: var(--davbox-shadow);
+}
+
+.nav-toggle.ant-btn:not(:disabled):hover {
+  border-color: transparent;
+  background: var(--davbox-surface-2);
+  color: var(--davbox-text);
+}
+
+/* ---------- 用户胶囊：头像首字母 + 账号名，窄屏折叠为省略号 ---------- */
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 38px;
+  padding: 4px 12px 4px 5px;
+  border-radius: var(--davbox-radius-pill);
+  background: var(--davbox-surface);
+  color: var(--davbox-text);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--davbox-shadow);
+}
+
+.user-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--davbox-accent-soft);
+  color: var(--davbox-accent-strong);
+  font-family: var(--davbox-font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.davbox-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 内容区：桌面 24/30/32，窄屏 16；容器限宽但绝不横向溢出 ---------- */
+.davbox-content.ant-layout-content {
+  min-width: 0;
+  padding: var(--davbox-content-padding);
+}
+
+.davbox-content-centered.ant-layout-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 64px 16px;
+}
+
+.davbox-container {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.davbox-auth-card.ant-card {
+  width: 380px;
+  max-width: 100%;
+}
+
+/* ---------- 窄屏右侧抽屉：导航入口不隐藏，圆角与卡片一致 ---------- */
+.davbox-nav-drawer .ant-drawer-content {
+  border-radius: 24px 0 0 24px;
+  background: var(--davbox-surface);
+  box-shadow: var(--davbox-shadow-lg);
+}
+
+.davbox-nav-drawer .ant-drawer-header {
+  padding: 20px 20px 8px;
+  border-bottom: 0;
+}
+
+.davbox-nav-drawer .ant-drawer-body {
+  padding: 12px 16px 24px;
+}
+
+.davbox-drawer-body {
+  width: 100%;
+}
+
+.davbox-drawer-body .ant-segmented {
+  display: flex;
+  width: 100%;
+}
+
+.davbox-drawer-body .ant-space-item {
+  width: 100%;
+}
+
+.davbox-drawer-body .ant-space-item > .ant-btn {
+  width: 100%;
+  justify-content: center;
+  border-radius: var(--davbox-radius-pill);
+}
+
+/* ---------- 窄屏顶栏与内容区（与 appChrome 的 768px 抽屉断点一致） ---------- */
+@media (max-width: 767px) {
+  .davbox-topbar.ant-layout-header {
+    height: 56px;
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .brand-tag {
+    padding: 0 8px;
+  }
+
+  .user-pill {
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+  }
+
+  .davbox-content.ant-layout-content {
+    padding: 16px 16px 28px;
+  }
+}
