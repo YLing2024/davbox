@@ -4,6 +4,7 @@
 @import './styles/base.css';
 @import './styles/shell.css';
 @import './styles/themes.css';
+@import './styles/overlays.css';
 
 /* 停用账号整行弱化 */
 .davbox-row-disabled > td {

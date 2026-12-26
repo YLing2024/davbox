@@ -87,8 +87,9 @@
 1. `styles/tokens.css`（设计令牌唯一真源，含显式深色与系统暗色两套覆盖）
 2. `styles/base.css`（原生基础：`color-scheme`、滚动条、选区、焦点圈、`overflow-x: clip`、减少动效）
 3. `styles/shell.css`（光斑背景、透明顶栏、品牌标签、用户胶囊、窄屏抽屉、内容容器）
-4. `styles/themes.css`（antd 组件基调：卡片、分段、输入、按钮、表格、Tabs、浮层、Tag/Alert、Switch、设置/连接弹窗）
-5. `styles.css` 内联收口：禁用行弱化、拖拽高亮、<992px / `pointer: coarse` 触摸尺寸、窄屏省略号与固定列静态化
+4. `styles/themes.css`（antd 组件基调：卡片、分段、输入、按钮、工具栏 / 面包屑、表格、Tabs）
+5. `styles/overlays.css`（浮层与状态控件：弹窗 / 抽屉、下拉 / 提示、Tag / Alert、设置 / 连接面板、Switch / Slider / Progress）
+6. `styles.css` 内联收口：禁用行弱化、拖拽高亮、<992px / `pointer: coarse` 触摸尺寸、窄屏省略号与固定列静态化
 
 ## 5. 外壳与组件约定
 
