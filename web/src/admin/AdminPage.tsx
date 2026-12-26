@@ -76,22 +76,13 @@ function AdminShell({
   children: ReactNode
 }) {
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout className="app-shell">
       <AppHeader title="davbox" tag="管理" actions={actions} />
       {centered ? (
-        <Content
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '64px 16px',
-          }}
-        >
-          {children}
-        </Content>
+        <Content className="davbox-content-centered">{children}</Content>
       ) : (
-        <Content style={{ padding: '24px 16px 64px' }}>
-          <div style={{ maxWidth: 1040, margin: '0 auto' }}>{children}</div>
+        <Content className="davbox-content">
+          <div className="davbox-container">{children}</div>
         </Content>
       )}
     </Layout>
@@ -117,6 +108,7 @@ function ConnModal({ conn, onClose }: { conn: ConnInfo; onClose: () => void }) {
   return (
     <Modal
       open
+      className="davbox-conn-modal"
       title="连接信息"
       onCancel={onClose}
       footer={[
@@ -184,6 +176,7 @@ function SettingsModal({
   return (
     <Modal
       open
+      className="davbox-settings-modal"
       title="设置"
       onCancel={onClose}
       footer={[
@@ -195,7 +188,7 @@ function SettingsModal({
         </Button>,
       ]}
     >
-      <label htmlFor="cors-origins" style={{ display: 'block' }}>
+      <label htmlFor="cors-origins" className="davbox-field-label">
         <Typography.Text>跨域白名单（CORS）</Typography.Text>
       </label>
       <Typography.Paragraph type="secondary" style={{ margin: '4px 0 8px' }}>
@@ -434,7 +427,7 @@ export function AdminPage() {
     }
     return (
       <AdminShell centered>
-        <Card style={{ width: 380, maxWidth: '100%' }}>
+        <Card className="davbox-auth-card">
           <Form layout="vertical" onFinish={login}>
             <Form.Item label="管理员口令" htmlFor="admin-pass" style={{ marginBottom: 16 }}>
               <Input.Password
@@ -570,14 +563,14 @@ export function AdminPage() {
 
   return (
     <AdminShell actions={headerActions}>
-      <Space className="davbox-toolbar" style={{ marginBottom: 16 }}>
+      <Space className="davbox-toolbar">
         <Button type="primary" icon={<IconPlus />} onClick={() => setShowNew((v) => !v)}>
           新建应用
         </Button>
       </Space>
 
       {showNew ? (
-        <Card size="small" style={{ marginBottom: 16 }}>
+        <Card size="small" className="davbox-inline-form-card">
           <Form layout="inline" onFinish={createAccount}>
             <Form.Item label="应用名" htmlFor="new-user" style={{ flex: 1, minWidth: 220 }}>
               <Input
@@ -604,16 +597,18 @@ export function AdminPage() {
 
       {error ? <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} /> : null}
 
-      <Table<AccountView>
-        rowKey="user"
-        columns={columns}
-        dataSource={accounts}
-        pagination={false}
-        size="middle"
-        scroll={{ x: 'max-content' }}
-        locale={{ emptyText: '还没有应用账号' }}
-        rowClassName={(a) => (a.disabled ? 'davbox-row-disabled' : '')}
-      />
+      <div className="davbox-table-card">
+        <Table<AccountView>
+          rowKey="user"
+          columns={columns}
+          dataSource={accounts}
+          pagination={false}
+          size="middle"
+          scroll={{ x: 'max-content' }}
+          locale={{ emptyText: '还没有应用账号' }}
+          rowClassName={(a) => (a.disabled ? 'davbox-row-disabled' : '')}
+        />
+      </div>
 
       {conn ? <ConnModal conn={conn} onClose={() => setConn(null)} /> : null}
 

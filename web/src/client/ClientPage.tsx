@@ -44,10 +44,10 @@ function crumbs(path: string): { label: string; path: string }[] {
 
 function ClientShell({ who, actions, children }: { who?: string; actions?: ReactNode; children: ReactNode }) {
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout className="app-shell">
       <AppHeader title="davbox" tag="文件" who={who} actions={actions} />
-      <Content style={{ padding: '24px 16px 64px' }}>
-        <div style={{ maxWidth: 1040, margin: '0 auto' }}>{children}</div>
+      <Content className="davbox-content">
+        <div className="davbox-container">{children}</div>
       </Content>
     </Layout>
   )
@@ -217,7 +217,7 @@ export function ClientPage() {
     return (
       <ClientShell>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <Card style={{ width: 380, maxWidth: '100%' }}>
+          <Card className="davbox-auth-card">
             <Form layout="vertical" onFinish={login}>
               <Form.Item label="应用账号" htmlFor="client-user" style={{ marginBottom: 16 }}>
                 <Input
@@ -347,7 +347,7 @@ export function ClientPage() {
     >
       <Breadcrumb
         aria-label="路径"
-        style={{ marginBottom: 16 }}
+        className="davbox-breadcrumb"
         separator={<IconChevron size={14} />}
         items={trail.map((c, i) => ({
           key: c.path,
@@ -360,7 +360,7 @@ export function ClientPage() {
         }))}
       />
 
-      <Space className="davbox-toolbar" style={{ marginBottom: 16 }}>
+      <Space className="davbox-toolbar">
         <Button
           type="primary"
           icon={<IconUpload />}
@@ -387,7 +387,9 @@ export function ClientPage() {
       {error ? <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} /> : null}
 
       <div
-        className={dragging ? 'davbox-drop davbox-drop-active' : 'davbox-drop'}
+        className={
+          dragging ? 'davbox-drop davbox-table-card davbox-drop-active' : 'davbox-drop davbox-table-card'
+        }
         onDragOver={(e) => {
           e.preventDefault()
           setDragging(true)
@@ -408,6 +410,7 @@ export function ClientPage() {
 
       <Modal
         open={prompt !== null}
+        className="davbox-prompt-modal"
         title={prompt?.title}
         onCancel={() => setPrompt(null)}
         onOk={submitPrompt}
