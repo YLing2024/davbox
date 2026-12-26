@@ -1,8 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { App as AntApp, ConfigProvider, theme } from 'antd'
+import { App as AntApp, ConfigProvider } from 'antd'
 import zhCN from 'antd/es/locale/zh_CN'
 import { AdminPage } from './admin/AdminPage'
+import { buildAntdTheme } from './antdTheme'
 import { ClientPage } from './client/ClientPage'
 import { useThemeMode } from './theme'
 import './styles.css'
@@ -10,14 +11,11 @@ import './styles.css'
 const path = window.location.pathname
 const isAdmin = path === '/admin' || path.startsWith('/admin/')
 
-// antd 默认设计语言：只切 algorithm，不映射任何自定义 token。
+// FlClash 设计语言：主题桥接把 tokens.css 的调色板映射进 antd，并随三态主题切换算法。
 function Root() {
   const { resolved } = useThemeMode()
   return (
-    <ConfigProvider
-      locale={zhCN}
-      theme={{ algorithm: resolved === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm }}
-    >
+    <ConfigProvider locale={zhCN} theme={buildAntdTheme(resolved)}>
       <AntApp>{isAdmin ? <AdminPage /> : <ClientPage />}</AntApp>
     </ConfigProvider>
   )

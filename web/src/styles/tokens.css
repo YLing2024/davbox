@@ -1,0 +1,122 @@
+/* ==========================================================================
+   设计令牌（唯一真源）—— FlClash 风格：暖调大圆角 / 柔和光斑 / 双主题。
+   —— 浅色为默认（:root）；深色覆盖 html[data-theme='dark'] 以及系统暗色且
+      未手动选择亮色时（html:not([data-theme='light'])），与 theme.ts 的三态一致。
+   —— 新颜色字面值只允许出现在本文件与 src/antdTheme.ts；其它样式一律引用
+      var(--davbox-*) 或 antd 映射出的 --ant-* 变量。
+   ========================================================================== */
+
+:root {
+  --davbox-bg: #F3F5F9;
+  --davbox-blob-mint: rgba(208, 240, 230, 0.9);
+  --davbox-blob-lav: rgba(228, 219, 252, 0.8);
+  --davbox-blob-peach: rgba(252, 228, 208, 0.8);
+  --davbox-surface: #FFFFFF;
+  --davbox-surface-2: #F1F3F8;
+  --davbox-surface-3: #E8EBF2;
+  --davbox-text: #1B1F26;
+  --davbox-text-2: #6A7381;
+  --davbox-text-3: #9AA2AE;
+  --davbox-line: #E8ECF2;
+  --davbox-accent: #F26B1D;
+  --davbox-accent-hover: #E45F13;
+  --davbox-accent-active: #C2410C;
+  --davbox-accent-strong: #C2410C;
+  --davbox-accent-soft: #FFF0E4;
+  --davbox-on-accent: #2A1404;
+  --davbox-success: #16A34A;
+  --davbox-success-soft: #E6F6EC;
+  --davbox-warning: #C2740B;
+  --davbox-warning-soft: #FEF3D8;
+  --davbox-error: #DC2626;
+  --davbox-error-soft: #FDECEC;
+  --davbox-chart-2: #2BB6A8;
+  --davbox-mask: rgba(20, 30, 46, 0.28);
+  /* 双层阴影：远层抬升 + 近层贴边，浅色下保持轻，不压脏白卡片。 */
+  --davbox-shadow: 0 10px 30px rgba(20, 30, 46, 0.06), 0 1px 2px rgba(20, 30, 46, 0.04);
+  --davbox-shadow-lg: 0 18px 46px rgba(20, 30, 46, 0.12);
+
+  --davbox-radius-card: 22px;
+  --davbox-radius-tile: 16px;
+  --davbox-radius-control: 12px;
+  --davbox-radius-pill: 999px;
+
+  --davbox-gap-card: 16px;
+  --davbox-gap-section: 24px;
+  --davbox-content-padding: 24px 30px 32px;
+  --davbox-card-padding: 20px;
+
+  /* 不引入外部字体：优先本机已装的 Inter，缺失时回退系统字体栈。 */
+  --davbox-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --davbox-font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --davbox-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --davbox-dur-fast: 150ms;
+  --davbox-dur: 180ms;
+  --davbox-ease: ease;
+}
+
+html[data-theme='dark'] {
+  --davbox-bg: #14161A;
+  --davbox-blob-mint: rgba(40, 120, 110, 0.22);
+  --davbox-blob-lav: rgba(86, 70, 160, 0.26);
+  --davbox-blob-peach: rgba(140, 80, 40, 0.20);
+  --davbox-surface: #22242A;
+  --davbox-surface-2: #2B2E36;
+  --davbox-surface-3: #353945;
+  --davbox-text: #F2F4F8;
+  --davbox-text-2: #A7AEBC;
+  --davbox-text-3: #7A8290;
+  --davbox-line: rgba(255, 255, 255, 0.08);
+  --davbox-accent: #4C8DFF;
+  --davbox-accent-hover: #6A9EFF;
+  --davbox-accent-active: #79A7FF;
+  --davbox-accent-strong: #79A7FF;
+  --davbox-accent-soft: rgba(76, 141, 255, 0.16);
+  --davbox-on-accent: #FFFFFF;
+  --davbox-success: #34D399;
+  --davbox-success-soft: rgba(52, 211, 153, 0.14);
+  --davbox-warning: #FBBF24;
+  --davbox-warning-soft: rgba(251, 191, 36, 0.14);
+  --davbox-error: #F87171;
+  --davbox-error-soft: rgba(248, 113, 113, 0.14);
+  --davbox-chart-2: #37C2B4;
+  --davbox-mask: rgba(0, 0, 0, 0.5);
+  --davbox-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --davbox-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 系统暗色且未手动指定主题时跟随暗色；显式亮色（data-theme='light'）不会被命中。 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    --davbox-bg: #14161A;
+    --davbox-blob-mint: rgba(40, 120, 110, 0.22);
+    --davbox-blob-lav: rgba(86, 70, 160, 0.26);
+    --davbox-blob-peach: rgba(140, 80, 40, 0.20);
+    --davbox-surface: #22242A;
+    --davbox-surface-2: #2B2E36;
+    --davbox-surface-3: #353945;
+    --davbox-text: #F2F4F8;
+    --davbox-text-2: #A7AEBC;
+    --davbox-text-3: #7A8290;
+    --davbox-line: rgba(255, 255, 255, 0.08);
+    --davbox-accent: #4C8DFF;
+    --davbox-accent-hover: #6A9EFF;
+    --davbox-accent-active: #79A7FF;
+    --davbox-accent-strong: #79A7FF;
+    --davbox-accent-soft: rgba(76, 141, 255, 0.16);
+    --davbox-on-accent: #FFFFFF;
+    --davbox-success: #34D399;
+    --davbox-success-soft: rgba(52, 211, 153, 0.14);
+    --davbox-warning: #FBBF24;
+    --davbox-warning-soft: rgba(251, 191, 36, 0.14);
+    --davbox-error: #F87171;
+    --davbox-error-soft: rgba(248, 113, 113, 0.14);
+    --davbox-chart-2: #37C2B4;
+    --davbox-mask: rgba(0, 0, 0, 0.5);
+    --davbox-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    --davbox-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
+}
